@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: heima-ai
+  ai:
+    openai:
+      api-key: ${DASHSCOPE_API_KEY:sk-d46f72b3aa7e41aca0caa86fdfb32230}
+      # IMPORTANT: Do NOT include /v1 at the end of the base-url.
+      # Spring AI's OpenAI client automatically appends /v1 to the base-url.
+      # If you set base-url to https://dashscope.aliyuncs.com/compatible-mode/v1,
+      # the actual request URL becomes .../compatible-mode/v1/v1/chat/completions
+      # which results in a 404 error.
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      chat:
+        options:
+          model: qwen-plus
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
+    com.itheima.ai: debug
